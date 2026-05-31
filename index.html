@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Vraj Desai — ML Engineer & Full-Stack Developer. MS CS at USC. Building production AI systems and full-stack SaaS applications." />
+  <meta property="og:title" content="Vraj Desai — ML Engineer & Full-Stack Developer" />
+  <meta property="og:description" content="MS CS @ USC · 3D diffusion models for brain MRI synthesis · Semantic code analyzers · Full-stack SaaS" />
+  <meta property="og:type" content="website" />
+  <title>Vraj Desai</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0d1117;
+      --bg-card:   #161b22;
+      --bg-card2:  #1c2128;
+      --border:    #30363d;
+      --text:      #e6edf3;
+      --muted:     #8b949e;
+      --indigo:    #6366f1;
+      --purple:    #a855f7;
+      --green:     #3fb950;
+      --blue:      #58a6ff;
+      --yellow:    #d29922;
+      --pink:      #f78166;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, sans-serif;
+      line-height: 1.65;
+    }
+
+    /* ─── NAV ─────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 60px;
+      background: rgba(13,17,23,.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem;
+    }
+    .nav-logo {
+      font-weight: 800; font-size: 1.05rem; letter-spacing: -.01em;
+      background: linear-gradient(135deg, var(--indigo), var(--purple));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 1.75rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: .88rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+    @media (max-width: 640px) { .nav-links { display: none; } }
+
+    /* ─── SHARED ──────────────────────────────────────── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+    section { padding: 5.5rem 0; }
+    .section-label {
+      font-size: .75rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--indigo); margin-bottom: .6rem;
+    }
+    .section-title { font-size: 1.9rem; font-weight: 800; margin-bottom: .5rem; }
+    .divider {
+      width: 44px; height: 3px; border-radius: 2px;
+      background: linear-gradient(90deg, var(--indigo), var(--purple));
+      margin-bottom: 3rem;
+    }
+    .grad { background: linear-gradient(135deg, var(--indigo), var(--purple), #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    /* ─── HERO ────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh; display: flex; align-items: center;
+      position: relative; overflow: hidden; padding-top: 60px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 65% 55% at 65% 50%, rgba(99,102,241,.09) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 15% 75%, rgba(168,85,247,.06) 0%, transparent 60%);
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,.045) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+    .hero-inner { position: relative; z-index: 1; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(99,102,241,.1); border: 1px solid rgba(99,102,241,.28);
+      padding: .32rem 1rem; border-radius: 100px;
+      font-size: .82rem; color: #a5b4fc; margin-bottom: 1.75rem;
+    }
+    .pill-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #22c55e;
+      animation: blink 2s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+    h1 {
+      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      font-weight: 900; line-height: 1.08; letter-spacing: -.025em;
+      margin-bottom: 1.1rem;
+    }
+    .hero-sub {
+      font-size: 1.1rem; color: var(--muted);
+      max-width: 580px; margin-bottom: 2.25rem; line-height: 1.7;
+    }
+    .btn-row { display: flex; gap: .85rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .45rem;
+      padding: .72rem 1.6rem; border-radius: 8px;
+      font-size: .92rem; font-weight: 600; text-decoration: none;
+      transition: all .2s; white-space: nowrap;
+    }
+    .btn-fill {
+      background: linear-gradient(135deg, var(--indigo), #8b5cf6);
+      color: #fff; border: none;
+    }
+    .btn-fill:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(99,102,241,.38); }
+    .btn-outline {
+      background: transparent; color: var(--text); border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: var(--bg-card); border-color: var(--indigo); transform: translateY(-2px); }
+    .hero-stats {
+      display: flex; gap: 2.5rem; flex-wrap: wrap;
+      margin-top: 4rem; padding-top: 2.75rem;
+      border-top: 1px solid var(--border);
+    }
+    .stat-n {
+      font-size: 2rem; font-weight: 900;
+      background: linear-gradient(135deg, var(--indigo), var(--purple));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stat-l { font-size: .8rem; color: var(--muted); margin-top: .1rem; }
+
+    /* ─── SKILLS ──────────────────────────────────────── */
+    #skills { background: var(--bg-card); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.25rem;
+    }
+    .skill-box {
+      background: var(--bg-card2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.35rem;
+      transition: border-color .2s;
+    }
+    .skill-box:hover { border-color: rgba(99,102,241,.4); }
+    .skill-box-title {
+      font-size: .72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .1em; color: #a5b4fc; margin-bottom: .9rem;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .t {
+      display: inline-block; padding: .28rem .7rem; border-radius: 6px;
+      font-size: .77rem; font-weight: 500;
+    }
+    .t-ind { background: rgba(99,102,241,.12); border:1px solid rgba(99,102,241,.22); color:#c7d2fe; }
+    .t-grn { background: rgba(63,185,80,.1);  border:1px solid rgba(63,185,80,.22);  color:#7ee787; }
+    .t-blu { background: rgba(88,166,255,.1); border:1px solid rgba(88,166,255,.22); color:#79c0ff; }
+    .t-yel { background: rgba(210,153,34,.1); border:1px solid rgba(210,153,34,.22); color:#e3b341; }
+    .t-pnk { background: rgba(247,129,102,.1);border:1px solid rgba(247,129,102,.22);color:#ffa198; }
+
+    /* ─── EXPERIENCE ──────────────────────────────────── */
+    .timeline { padding-left: 1.75rem; position: relative; }
+    .timeline::before {
+      content:''; position:absolute; left:0; top:10px; bottom:0;
+      width:1px;
+      background: linear-gradient(to bottom, var(--indigo) 0%, rgba(99,102,241,0) 100%);
+    }
+    .tl-item { position: relative; margin-bottom: 3rem; }
+    .tl-item::before {
+      content:''; position:absolute; left:-1.75rem; top:9px;
+      width:10px; height:10px; border-radius:50%;
+      background: var(--indigo); border:2px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--indigo);
+    }
+    .tl-meta { display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; margin-bottom:.3rem; }
+    .tl-co { font-size:1.05rem; font-weight:700; }
+    .tl-period {
+      font-size:.77rem; color:var(--muted);
+      background:var(--bg-card2); border:1px solid var(--border);
+      padding:.18rem .6rem; border-radius:4px;
+    }
+    .tl-role { font-size:.88rem; color:#a5b4fc; font-weight:500; margin-bottom:.7rem; }
+    .tl-ul { list-style:none; display:flex; flex-direction:column; gap:.42rem; }
+    .tl-ul li {
+      font-size:.88rem; color:var(--muted);
+      padding-left:1.2rem; position:relative;
+    }
+    .tl-ul li::before { content:'→'; position:absolute; left:0; color:var(--indigo); font-size:.78rem; }
+    .hi { color:var(--text); font-weight:600; }
+
+    /* ─── PROJECTS ────────────────────────────────────── */
+    #projects { background: var(--bg-card); }
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 1.35rem;
+    }
+    .proj-card {
+      background: var(--bg-card2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.45rem;
+      display: flex; flex-direction: column; gap: .95rem;
+      transition: all .22s; position: relative; overflow: hidden;
+    }
+    .proj-card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:2px;
+      background: linear-gradient(90deg, var(--indigo), var(--purple));
+      opacity:0; transition:opacity .22s;
+    }
+    .proj-card:hover { border-color:rgba(99,102,241,.4); transform:translateY(-3px); box-shadow:0 14px 36px rgba(0,0,0,.35); }
+    .proj-card:hover::before { opacity:1; }
+    .proj-head { display:flex; justify-content:space-between; align-items:flex-start; gap:.5rem; }
+    .proj-name { font-size:1rem; font-weight:700; }
+    .badge {
+      font-size:.68rem; font-weight:700; padding:.2rem .6rem;
+      border-radius:4px; white-space:nowrap; flex-shrink:0;
+    }
+    .b-sde  { background:rgba(88,166,255,.15); border:1px solid rgba(88,166,255,.3); color:#79c0ff; }
+    .b-ml   { background:rgba(63,185,80,.15);  border:1px solid rgba(63,185,80,.3);  color:#7ee787; }
+    .b-oss  { background:rgba(99,102,241,.15); border:1px solid rgba(99,102,241,.3); color:#a5b4fc; }
+    .b-awd  { background:rgba(210,153,34,.15); border:1px solid rgba(210,153,34,.3); color:#e3b341; }
+    .b-res  { background:rgba(247,129,102,.15);border:1px solid rgba(247,129,102,.3);color:#ffa198; }
+    .proj-desc { font-size:.86rem; color:var(--muted); line-height:1.65; flex:1; }
+    .proj-tags { display:flex; flex-wrap:wrap; gap:.38rem; }
+    .proj-tag {
+      font-size:.73rem; padding:.22rem .58rem; border-radius:4px;
+      background:rgba(255,255,255,.04); border:1px solid var(--border); color:var(--muted);
+    }
+    .proj-links { display:flex; gap:.9rem; }
+    .proj-link {
+      font-size:.8rem; color:var(--indigo); text-decoration:none;
+      display:flex; align-items:center; gap:.28rem; transition:color .2s;
+    }
+    .proj-link:hover { color:#a5b4fc; }
+
+    /* ─── EDUCATION ───────────────────────────────────── */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 1.35rem;
+    }
+    .edu-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.65rem; transition: border-color .2s;
+    }
+    .edu-card:hover { border-color: rgba(99,102,241,.4); }
+    .edu-school { font-size:1.05rem; font-weight:700; margin-bottom:.3rem; }
+    .edu-degree { font-size:.88rem; color:#a5b4fc; margin-bottom:.85rem; }
+    .edu-row { display:flex; align-items:center; gap:1.25rem; flex-wrap:wrap; margin-bottom:.7rem; }
+    .edu-meta { font-size:.83rem; color:var(--muted); }
+    .gpa {
+      display:inline-block; padding:.2rem .65rem;
+      background:rgba(63,185,80,.12); border:1px solid rgba(63,185,80,.25);
+      color:#7ee787; border-radius:6px; font-size:.83rem; font-weight:700;
+    }
+    .edu-courses { font-size:.8rem; color:var(--muted); line-height:1.6; }
+
+    /* ─── CONTACT ─────────────────────────────────────── */
+    #contact { text-align:center; }
+    #contact .section-title { margin-bottom: .4rem; }
+    .contact-sub { font-size:.93rem; color:var(--muted); max-width:460px; margin:1rem auto 2.25rem; }
+    .contact-row { display:flex; justify-content:center; flex-wrap:wrap; gap:.85rem; }
+    .contact-link {
+      display:flex; align-items:center; gap:.5rem;
+      padding:.65rem 1.3rem; border:1px solid var(--border);
+      border-radius:8px; text-decoration:none; color:var(--muted);
+      font-size:.88rem; transition:all .2s;
+    }
+    .contact-link:hover { border-color:var(--indigo); color:var(--text); background:rgba(99,102,241,.08); transform:translateY(-2px); }
+
+    /* ─── FOOTER ──────────────────────────────────────── */
+    footer {
+      text-align:center; padding:2rem; color:var(--muted);
+      font-size:.83rem; border-top:1px solid var(--border);
+    }
+    footer a { color:var(--indigo); text-decoration:none; }
+    footer a:hover { color:#a5b4fc; }
+
+    @media (max-width:600px) {
+      .hero-stats { gap:1.5rem; }
+      .edu-grid   { grid-template-columns:1fr; }
+      .proj-grid  { grid-template-columns:1fr; }
+      .skills-grid{ grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">vrajdesai17</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="container hero-inner">
+    <div class="hero-pill">
+      <span class="pill-dot"></span>
+      Open to opportunities &nbsp;·&nbsp; Los Angeles, CA
+    </div>
+    <h1>
+      Vraj Desai<br>
+      <span class="grad">ML Engineer &<br>Full-Stack Dev</span>
+    </h1>
+    <p class="hero-sub">
+      MS Computer Science @ USC · I build production AI systems — 3D diffusion models for brain MRI synthesis,
+      semantic code analyzers — and full-stack SaaS applications from zero to ship.
+    </p>
+    <div class="btn-row">
+      <a href="#projects" class="btn btn-fill">View Projects</a>
+      <a href="https://github.com/vrajdesai17" target="_blank" class="btn btn-outline">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a href="mailto:vrajdesai82912@gmail.com" class="btn btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-n">3+</div>
+        <div class="stat-l">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-n">28</div>
+        <div class="stat-l">GitHub Repos</div>
+      </div>
+      <div>
+        <div class="stat-n">#1</div>
+        <div class="stat-l">IIT Bombay TECHFEST 2022</div>
+      </div>
+      <div>
+        <div class="stat-n">3.71</div>
+        <div class="stat-l">USC GPA / 4.0</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label">What I work with</div>
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="divider"></div>
+    <div class="skills-grid">
+      <div class="skill-box">
+        <div class="skill-box-title">Languages</div>
+        <div class="tags">
+          <span class="t t-ind">Python</span>
+          <span class="t t-ind">TypeScript</span>
+          <span class="t t-ind">JavaScript</span>
+          <span class="t t-ind">Java</span>
+          <span class="t t-ind">C++</span>
+          <span class="t t-ind">SQL</span>
+          <span class="t t-ind">R</span>
+          <span class="t t-ind">C</span>
+        </div>
+      </div>
+      <div class="skill-box">
+        <div class="skill-box-title">ML / AI</div>
+        <div class="tags">
+          <span class="t t-grn">PyTorch</span>
+          <span class="t t-grn">TensorFlow</span>
+          <span class="t t-grn">CUDA</span>
+          <span class="t t-grn">TensorRT</span>
+          <span class="t t-grn">HuggingFace</span>
+          <span class="t t-grn">LangChain</span>
+          <span class="t t-grn">Diffusion Models</span>
+          <span class="t t-grn">RAG</span>
+          <span class="t t-grn">LangGraph</span>
+          <span class="t t-grn">MONAI</span>
+          <span class="t t-grn">scikit-learn</span>
+          <span class="t t-grn">OpenCV</span>
+        </div>
+      </div>
+      <div class="skill-box">
+        <div class="skill-box-title">Web / Full-Stack</div>
+        <div class="tags">
+          <span class="t t-blu">Next.js</span>
+          <span class="t t-blu">React</span>
+          <span class="t t-blu">Node.js</span>
+          <span class="t t-blu">FastAPI</span>
+          <span class="t t-blu">Django</span>
+          <span class="t t-blu">Flask</span>
+          <span class="t t-blu">Tailwind</span>
+          <span class="t t-blu">GraphQL</span>
+          <span class="t t-blu">Prisma</span>
+          <span class="t t-blu">NextAuth</span>
+          <span class="t t-blu">Redux</span>
+          <span class="t t-blu">REST APIs</span>
+        </div>
+      </div>
+      <div class="skill-box">
+        <div class="skill-box-title">Databases</div>
+        <div class="tags">
+          <span class="t t-yel">PostgreSQL</span>
+          <span class="t t-yel">MySQL</span>
+          <span class="t t-yel">MongoDB</span>
+          <span class="t t-yel">Redis</span>
+          <span class="t t-yel">ChromaDB</span>
+          <span class="t t-yel">Snowflake</span>
+        </div>
+      </div>
+      <div class="skill-box">
+        <div class="skill-box-title">Tools &amp; Infra</div>
+        <div class="tags">
+          <span class="t t-pnk">Docker</span>
+          <span class="t t-pnk">Kubernetes</span>
+          <span class="t t-pnk">AWS</span>
+          <span class="t t-pnk">GCP</span>
+          <span class="t t-pnk">Vercel</span>
+          <span class="t t-pnk">Supabase</span>
+          <span class="t t-pnk">Linux</span>
+          <span class="t t-pnk">CI/CD</span>
+          <span class="t t-pnk">Git</span>
+          <span class="t t-pnk">SLURM</span>
+          <span class="t t-pnk">Tableau</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label">Where I've worked</div>
+    <h2 class="section-title">Experience</h2>
+    <div class="divider"></div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-meta">
+          <span class="tl-co">USC Mark &amp; Mary Stevens Neuroimaging Institute</span>
+          <span class="tl-period">Nov 2024 – Present</span>
+        </div>
+        <div class="tl-role">ML Research Engineer &nbsp;·&nbsp; Los Angeles, CA</div>
+        <ul class="tl-ul">
+          <li>Architected <span class="hi">3D Latent Diffusion Model</span> with classifier-free guidance for ADNI brain MRI synthesis; trained with multi-GPU PyTorch DDP on 2 nodes</li>
+          <li>Reduced trainable params by <span class="hi">99.84%</span> using LoRA/LoRA+ on 3D diffusion backbones; LoRA+ beat vanilla LoRA by <span class="hi">30%</span> at equal rank</li>
+          <li>Diagnosed <span class="hi">subject-level data leakage</span> in cross-validation pipeline; rebuilt eval to restore rigor for Alzheimer's classification</li>
+          <li>Developed benchmark suite across <span class="hi">5 generative metrics</span> (MMD, MS-SSIM, LPIPS, AMD, FID); identified rank-4 as optimal for LoRA</li>
+          <li>Co-authored <span class="hi">peer-reviewed paper</span> on DTI mean diffusivity maps for binary classification of neurological conditions</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-meta">
+          <span class="tl-co">TATA Advanced Systems Limited</span>
+          <span class="tl-period">Aug 2023 – May 2024</span>
+        </div>
+        <div class="tl-role">Software Engineering &amp; Computer Vision Intern &nbsp;·&nbsp; Mumbai, India</div>
+        <ul class="tl-ul">
+          <li>Deployed <span class="hi">YOLOv5 + FaceNet</span> real-time identification pipeline on SpiderCloud edge hardware, reaching <span class="hi">92% accuracy</span> on test set</li>
+          <li>Engineered OpenALPR-based license plate recognition for surveillance — robust across varied lighting and weather conditions</li>
+          <li>Boosted inference throughput <span class="hi">3×</span> via INT8 quantization and TensorRT optimization for low-latency real-time edge deployment</li>
+          <li>Delivered end-to-end <span class="hi">computer vision pipeline</span> (detection, tracking, recognition) for defense-grade surveillance systems</li>
+          <li>Curated and annotated custom dataset of <span class="hi">10K+ images</span> for fine-tuning YOLOv5 on domain-specific target classes</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-meta">
+          <span class="tl-co">Course5 Intelligence</span>
+          <span class="tl-period">Aug 2022 – Dec 2022</span>
+        </div>
+        <div class="tl-role">Digital &amp; Advanced Analytics Intern &nbsp;·&nbsp; Mumbai, India</div>
+        <ul class="tl-ul">
+          <li>Accelerated data processing by <span class="hi">38%</span> using Snowflake SQL optimization, CTE refactoring, and advanced indexing techniques</li>
+          <li>Built <span class="hi">Streamlit dashboard</span> with JWT authentication and dynamic Plotly/Seaborn visualizations for client analytics teams</li>
+          <li>Streamlined AWS S3 data ingestion into Snowflake; automated daily pipelines for raw client dataset transfers and refresh</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label">What I've built</div>
+    <h2 class="section-title">Projects</h2>
+    <div class="divider"></div>
+    <div class="proj-grid">
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-name">SnapLink</div>
+          <span class="badge b-sde">Full-Stack</span>
+        </div>
+        <p class="proj-desc">Production URL shortener with semantic slugs, OAuth, and analytics. Handles 1K+ links across 100+ users. Write-through Redis cache reduces redirect latency to &lt;1ms; sliding window rate limiter blocks abuse traffic with zero added latency on hits.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">TypeScript</span><span class="proj-tag">Next.js</span><span class="proj-tag">PostgreSQL</span><span class="proj-tag">Prisma</span><span class="proj-tag">Redis</span><span class="proj-tag">Docker</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/vrajdesai17/snaplink" class="proj-link" target="_blank">↗ GitHub</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-name">DiffSense</div>
+          <span class="badge b-oss">Open Source</span>
+        </div>
+        <p class="proj-desc">Open-source npm CLI (MIT) for semantic code diff analysis — flags behavioral risks beyond syntactic git diffs. Multi-language AST analyzer via ts-morph detecting null checks removed, signature changes, and timeout reductions. Claude API backend generates plain-English risk reports.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">TypeScript</span><span class="proj-tag">Node.js</span><span class="proj-tag">ts-morph</span><span class="proj-tag">Claude API</span><span class="proj-tag">Vercel</span><span class="proj-tag">Upstash Redis</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/vrajdesai17/diffsense" class="proj-link" target="_blank">↗ GitHub</a>
+          <a href="https://www.npmjs.com/package/diffsense" class="proj-link" target="_blank">↗ npm</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-name">CodeShelf</div>
+          <span class="badge b-sde">Full-Stack</span>
+        </div>
+        <p class="proj-desc">Personal code snippet manager with syntax highlighting for 15+ languages. Google OAuth, real-time search across title/tags/code with debounced queries. Prisma + PostgreSQL schema; deployed on Vercel + Supabase with connection pooling.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Next.js</span><span class="proj-tag">TypeScript</span><span class="proj-tag">PostgreSQL</span><span class="proj-tag">Prisma</span><span class="proj-tag">NextAuth</span><span class="proj-tag">Tailwind</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/vrajdesai17/codeshelf" class="proj-link" target="_blank">↗ GitHub</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-name">Agentic AI Workflow Bot</div>
+          <span class="badge b-ml">AI / Agents</span>
+        </div>
+        <p class="proj-desc">Autonomous travel planning agent built with LangGraph ReAct architecture. Orchestrates OpenAI GPT-3.5 across Amadeus, Google Calendar, and Gmail APIs via OAuth 2.0 for multi-turn booking workflows. Achieves 87% task completion across 50+ test queries.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Python</span><span class="proj-tag">LangGraph</span><span class="proj-tag">OpenAI GPT-3.5</span><span class="proj-tag">FastAPI</span><span class="proj-tag">OAuth 2.0</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/vrajdesai17/Agentic-AI-Bot" class="proj-link" target="_blank">↗ GitHub</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-name">RAG Document Assistant</div>
+          <span class="badge b-ml">ML / NLP</span>
+        </div>
+        <p class="proj-desc">RAG-based PDF analyzer using SentenceTransformers embeddings + ChromaDB for semantic search across multi-page PDFs. LangChain recursive chunking with overlap-aware splitting; top-k retrieval with cosine similarity scoring. Streamlit UI for real-time interactive querying.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Python</span><span class="proj-tag">LangChain</span><span class="proj-tag">ChromaDB</span><span class="proj-tag">SentenceTransformers</span><span class="proj-tag">Streamlit</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/vrajdesai17/RAG-Based-Document-Assistant" class="proj-link" target="_blank">↗ GitHub</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-name">Fleet Risk ML — TECHFEST</div>
+          <span class="badge b-awd">🏆 1st Place</span>
+        </div>
+        <p class="proj-desc">Won 1st place at IIT Bombay TECHFEST 2022 among 100 global teams. Privacy-preserving fleet risk scoring using TensorFlow Federated across driver, route, and vehicle dimensions. Interactive Tableau dashboard with route-level risk heatmaps and driver behavior anomalies.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Python</span><span class="proj-tag">TensorFlow Federated</span><span class="proj-tag">Federated Learning</span><span class="proj-tag">Tableau</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/vrajdesai17/techfeast-fleet-risk-ml" class="proj-link" target="_blank">↗ GitHub</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-name">XAI — Fake News Detection</div>
+          <span class="badge b-ml">ML / NLP</span>
+        </div>
+        <p class="proj-desc">Fine-tuned DistilBERT on HateXplain dataset achieving <strong>91% F1 score</strong> for joint hate speech and fake news classification. Layered SHAP, LIME, and ELIS for token-level explainability; built interactive feature attribution dashboard for end-user trust. Trained on 20K+ annotated samples.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Python</span><span class="proj-tag">TensorFlow</span><span class="proj-tag">DistilBERT</span><span class="proj-tag">SHAP</span><span class="proj-tag">LIME</span><span class="proj-tag">ELIS</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/vrajdesai17" class="proj-link" target="_blank">↗ GitHub</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-name">3D Brain MRI Synthesis</div>
+          <span class="badge b-res">Research</span>
+        </div>
+        <p class="proj-desc">3D Latent Diffusion Model with classifier-free guidance for ADNI brain MRI synthesis (USC Neuroimaging Institute). Multi-GPU PyTorch DDP training on 2 nodes. LoRA+ beats vanilla LoRA by 30% at equal rank with 99.84% parameter reduction. Co-authored peer-reviewed publication.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">PyTorch</span><span class="proj-tag">MONAI</span><span class="proj-tag">LoRA+</span><span class="proj-tag">DDP</span><span class="proj-tag">SLURM</span><span class="proj-tag">Diffusion Models</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/vrajdesai17" class="proj-link" target="_blank">↗ GitHub</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-label">Academic background</div>
+    <h2 class="section-title">Education</h2>
+    <div class="divider"></div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-school">University of Southern California</div>
+        <div class="edu-degree">Master of Science in Computer Science</div>
+        <div class="edu-row">
+          <span class="edu-meta">📍 Los Angeles, CA</span>
+          <span class="edu-meta">🗓 Aug 2024 – May 2026</span>
+          <span class="gpa">GPA 3.71 / 4.0</span>
+        </div>
+        <div class="edu-courses">Coursework: Analysis of Algorithms · Database Systems · Software Architecture · Web Technologies · Advanced Computer Vision · NLP · Operating Systems</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-school">Dwarkadas J. Sanghvi College of Engineering, University of Mumbai</div>
+        <div class="edu-degree">Bachelor of Technology in Information Technology &nbsp;·&nbsp; Honours: DevOps</div>
+        <div class="edu-row">
+          <span class="edu-meta">📍 Mumbai, India</span>
+          <span class="edu-meta">🗓 Dec 2020 – Jun 2024</span>
+          <span class="gpa">GPA 3.77 / 4.0</span>
+        </div>
+        <div class="edu-courses">Coursework: Distributed Systems · Artificial Intelligence · Statistics · Big Data Analytics · Data Science</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label">Say hello</div>
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="divider" style="margin-left:auto;margin-right:auto;"></div>
+    <p class="contact-sub">
+      Open to full-time SDE, ML Engineer, and research roles. Reach out via email or connect on LinkedIn.
+    </p>
+    <div class="contact-row">
+      <a href="mailto:vrajdesai82912@gmail.com" class="contact-link">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        vrajdesai82912@gmail.com
+      </a>
+      <a href="https://github.com/vrajdesai17" class="contact-link" target="_blank">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        github.com/vrajdesai17
+      </a>
+      <a href="https://www.linkedin.com/in/vrajdesai17" class="contact-link" target="_blank">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed &amp; built by <a href="https://github.com/vrajdesai17">Vraj Desai</a></p>
+</footer>
+
+</body>
+</html>
