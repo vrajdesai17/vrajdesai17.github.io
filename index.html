@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Vraj Desai — ML Engineer & Full-Stack Developer. MS CS at USC. Building production AI systems and full-stack SaaS applications." />
+  <meta name="description" content="Vraj Desai — Software Engineer at Concentrate AI. MS CS at USC. Building production AI systems and full-stack SaaS applications." />
   <meta property="og:title" content="Vraj Desai — ML Engineer & Full-Stack Developer" />
   <meta property="og:description" content="MS CS @ USC · 3D diffusion models for brain MRI synthesis · Semantic code analyzers · Full-stack SaaS" />
   <meta property="og:type" content="website" />
@@ -315,8 +315,8 @@
       <span class="grad">ML Engineer &<br>Full-Stack Dev</span>
     </h1>
     <p class="hero-sub">
-      MS Computer Science @ USC · I build production AI systems — 3D diffusion models for brain MRI synthesis,
-      semantic code analyzers — and full-stack SaaS applications from zero to ship.
+      Software Engineer @ Concentrate AI · MS CS @ USC · I build production AI systems — LLM gateway routing,
+      3D diffusion models for brain MRI synthesis, semantic code analyzers — and full-stack SaaS applications from zero to ship.
     </p>
     <div class="btn-row">
       <a href="#projects" class="btn btn-fill">View Projects</a>
@@ -334,10 +334,6 @@
       <div>
         <div class="stat-n">28</div>
         <div class="stat-l">GitHub Repos</div>
-      </div>
-      <div>
-        <div class="stat-n">#1</div>
-        <div class="stat-l">IIT Bombay TECHFEST 2022</div>
       </div>
       <div>
         <div class="stat-n">3.71</div>
@@ -372,14 +368,9 @@
         <div class="tags">
           <span class="t t-grn">PyTorch</span>
           <span class="t t-grn">TensorFlow</span>
-          <span class="t t-grn">CUDA</span>
-          <span class="t t-grn">TensorRT</span>
-          <span class="t t-grn">HuggingFace</span>
+          <span class="t t-grn">Hugging Face</span>
           <span class="t t-grn">LangChain</span>
-          <span class="t t-grn">Diffusion Models</span>
           <span class="t t-grn">RAG</span>
-          <span class="t t-grn">LangGraph</span>
-          <span class="t t-grn">MONAI</span>
           <span class="t t-grn">scikit-learn</span>
           <span class="t t-grn">OpenCV</span>
         </div>
@@ -390,6 +381,7 @@
           <span class="t t-blu">Next.js</span>
           <span class="t t-blu">React</span>
           <span class="t t-blu">Node.js</span>
+          <span class="t t-blu">Express</span>
           <span class="t t-blu">FastAPI</span>
           <span class="t t-blu">Django</span>
           <span class="t t-blu">Flask</span>
@@ -424,8 +416,8 @@
           <span class="t t-pnk">Linux</span>
           <span class="t t-pnk">CI/CD</span>
           <span class="t t-pnk">Git</span>
-          <span class="t t-pnk">SLURM</span>
-          <span class="t t-pnk">Tableau</span>
+          <span class="t t-pnk">Jest</span>
+          <span class="t t-pnk">PyTest</span>
         </div>
       </div>
     </div>
@@ -442,10 +434,25 @@
 
       <div class="tl-item">
         <div class="tl-meta">
+          <span class="tl-co">Concentrate AI</span>
+          <span class="tl-period">Sept 2026 – Present</span>
+        </div>
+        <div class="tl-role">Software Engineer &nbsp;·&nbsp; Remote</div>
+        <ul class="tl-ul">
+          <li>Audited <span class="hi">8 LLM providers</span> and ~215 models for masked failures; exposed rate limits hidden inside <span class="hi">HTTP 200</span> streaming responses</li>
+          <li>Built <span class="hi">context-window-aware routing</span> that checks prompt size per provider; corrected wrong catalog limits via live measurement</li>
+          <li>Resolved DeepSeek reasoning errors by tracing the <span class="hi">root cause</span> to gateway validation that split <span class="hi">parallel tool calls</span> within one turn</li>
+          <li>Integrated Baseten as a new <span class="hi">LLM inference provider</span>, adding <span class="hi">session-affinity headers</span> that route repeat prompts to warm caches</li>
+          <li>Added <span class="hi">Retry-After headers</span> to HTTP 429 rate-limit responses so API clients can back off and retry rather than failing outright</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-meta">
           <span class="tl-co">USC Mark &amp; Mary Stevens Neuroimaging Institute</span>
           <span class="tl-period">Nov 2024 – Present</span>
         </div>
-        <div class="tl-role">ML Research Engineer &nbsp;·&nbsp; Los Angeles, CA</div>
+        <div class="tl-role">Software Engineer, ML Research &nbsp;·&nbsp; Remote</div>
         <ul class="tl-ul">
           <li>Architected <span class="hi">3D Latent Diffusion Model</span> with classifier-free guidance for ADNI brain MRI synthesis; trained with multi-GPU PyTorch DDP on 2 nodes</li>
           <li>Reduced trainable params by <span class="hi">99.84%</span> using LoRA/LoRA+ on 3D diffusion backbones; LoRA+ beat vanilla LoRA by <span class="hi">30%</span> at equal rank</li>
@@ -460,28 +467,14 @@
           <span class="tl-co">TATA Advanced Systems Limited</span>
           <span class="tl-period">Aug 2023 – May 2024</span>
         </div>
-        <div class="tl-role">Software Engineering &amp; Computer Vision Intern &nbsp;·&nbsp; Mumbai, India</div>
+        <div class="tl-role">Software Engineering Intern &nbsp;·&nbsp; Mumbai, India</div>
         <ul class="tl-ul">
           <li>Deployed <span class="hi">YOLOv5 + FaceNet</span> real-time identification pipeline on SpiderCloud edge hardware, reaching <span class="hi">92% accuracy</span> on test set</li>
-          <li>Engineered OpenALPR-based license plate recognition for surveillance — robust across varied lighting and weather conditions</li>
-          <li>Boosted inference throughput <span class="hi">3×</span> via INT8 quantization and TensorRT optimization for low-latency real-time edge deployment</li>
-          <li>Delivered end-to-end <span class="hi">computer vision pipeline</span> (detection, tracking, recognition) for defense-grade surveillance systems</li>
-          <li>Curated and annotated custom dataset of <span class="hi">10K+ images</span> for fine-tuning YOLOv5 on domain-specific target classes</li>
+          <li>Boosted inference throughput <span class="hi">3×</span> via INT8 quantization and TensorRT; built <span class="hi">OpenALPR</span> license plate recognition for surveillance</li>
+          <li>Delivered end-to-end <span class="hi">CV pipeline</span> (detection, tracking, recognition); annotated <span class="hi">10K+ image</span> dataset for YOLOv5 fine-tuning</li>
         </ul>
       </div>
 
-      <div class="tl-item">
-        <div class="tl-meta">
-          <span class="tl-co">Course5 Intelligence</span>
-          <span class="tl-period">Aug 2022 – Dec 2022</span>
-        </div>
-        <div class="tl-role">Digital &amp; Advanced Analytics Intern &nbsp;·&nbsp; Mumbai, India</div>
-        <ul class="tl-ul">
-          <li>Accelerated data processing by <span class="hi">38%</span> using Snowflake SQL optimization, CTE refactoring, and advanced indexing techniques</li>
-          <li>Built <span class="hi">Streamlit dashboard</span> with JWT authentication and dynamic Plotly/Seaborn visualizations for client analytics teams</li>
-          <li>Streamlined AWS S3 data ingestion into Snowflake; automated daily pipelines for raw client dataset transfers and refresh</li>
-        </ul>
-      </div>
 
     </div>
   </div>
@@ -514,7 +507,7 @@
           <div class="proj-name">DiffSense</div>
           <span class="badge b-oss">Open Source</span>
         </div>
-        <p class="proj-desc">Open-source npm CLI (MIT) for semantic code diff analysis — flags behavioral risks beyond syntactic git diffs. Multi-language AST analyzer via ts-morph detecting null checks removed, signature changes, and timeout reductions. Claude API backend generates plain-English risk reports.</p>
+        <p class="proj-desc">Open-source npm CLI (MIT) for semantic code diff analysis — flags behavioral risks beyond syntactic git diffs. Multi-language AST analyzer via ts-morph (TS/JS) + Python parser detecting null checks, signatures, and timeouts. Claude API backend generates plain-English risk reports.</p>
         <div class="proj-tags">
           <span class="proj-tag">TypeScript</span><span class="proj-tag">Node.js</span><span class="proj-tag">ts-morph</span><span class="proj-tag">Claude API</span><span class="proj-tag">Vercel</span><span class="proj-tag">Upstash Redis</span>
         </div>
@@ -529,7 +522,7 @@
           <div class="proj-name">CodeShelf</div>
           <span class="badge b-sde">Full-Stack</span>
         </div>
-        <p class="proj-desc">Personal code snippet manager with syntax highlighting for 15+ languages. Google OAuth, real-time search across title/tags/code with debounced queries. Prisma + PostgreSQL schema; deployed on Vercel + Supabase with connection pooling.</p>
+        <p class="proj-desc">Full-stack snippet manager with Google OAuth, real-time search across title/tags/code, and syntax highlighting. Prisma + PostgreSQL schema with debounced search; deployed on Vercel + Supabase with connection pooling. Responsive shadcn/ui grid with optimistic updates; API routes secured with NextAuth session validation.</p>
         <div class="proj-tags">
           <span class="proj-tag">Next.js</span><span class="proj-tag">TypeScript</span><span class="proj-tag">PostgreSQL</span><span class="proj-tag">Prisma</span><span class="proj-tag">NextAuth</span><span class="proj-tag">Tailwind</span>
         </div>
@@ -552,62 +545,6 @@
         </div>
       </div>
 
-      <div class="proj-card">
-        <div class="proj-head">
-          <div class="proj-name">RAG Document Assistant</div>
-          <span class="badge b-ml">ML / NLP</span>
-        </div>
-        <p class="proj-desc">RAG-based PDF analyzer using SentenceTransformers embeddings + ChromaDB for semantic search across multi-page PDFs. LangChain recursive chunking with overlap-aware splitting; top-k retrieval with cosine similarity scoring. Streamlit UI for real-time interactive querying.</p>
-        <div class="proj-tags">
-          <span class="proj-tag">Python</span><span class="proj-tag">LangChain</span><span class="proj-tag">ChromaDB</span><span class="proj-tag">SentenceTransformers</span><span class="proj-tag">Streamlit</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://github.com/vrajdesai17/RAG-Based-Document-Assistant" class="proj-link" target="_blank">↗ GitHub</a>
-        </div>
-      </div>
-
-      <div class="proj-card">
-        <div class="proj-head">
-          <div class="proj-name">Fleet Risk ML — TECHFEST</div>
-          <span class="badge b-awd">🏆 1st Place</span>
-        </div>
-        <p class="proj-desc">Won 1st place at IIT Bombay TECHFEST 2022 among 100 global teams. Privacy-preserving fleet risk scoring using TensorFlow Federated across driver, route, and vehicle dimensions. Interactive Tableau dashboard with route-level risk heatmaps and driver behavior anomalies.</p>
-        <div class="proj-tags">
-          <span class="proj-tag">Python</span><span class="proj-tag">TensorFlow Federated</span><span class="proj-tag">Federated Learning</span><span class="proj-tag">Tableau</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://github.com/vrajdesai17/techfeast-fleet-risk-ml" class="proj-link" target="_blank">↗ GitHub</a>
-        </div>
-      </div>
-
-      <div class="proj-card">
-        <div class="proj-head">
-          <div class="proj-name">XAI — Fake News Detection</div>
-          <span class="badge b-ml">ML / NLP</span>
-        </div>
-        <p class="proj-desc">Fine-tuned DistilBERT on HateXplain dataset achieving <strong>91% F1 score</strong> for joint hate speech and fake news classification. Layered SHAP, LIME, and ELIS for token-level explainability; built interactive feature attribution dashboard for end-user trust. Trained on 20K+ annotated samples.</p>
-        <div class="proj-tags">
-          <span class="proj-tag">Python</span><span class="proj-tag">TensorFlow</span><span class="proj-tag">DistilBERT</span><span class="proj-tag">SHAP</span><span class="proj-tag">LIME</span><span class="proj-tag">ELIS</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://github.com/vrajdesai17/XAI-RP" class="proj-link" target="_blank">↗ GitHub</a>
-        </div>
-      </div>
-
-      <div class="proj-card">
-        <div class="proj-head">
-          <div class="proj-name">3D Brain MRI Synthesis</div>
-          <span class="badge b-res">Research</span>
-        </div>
-        <p class="proj-desc">3D Latent Diffusion Model with classifier-free guidance for ADNI brain MRI synthesis (USC Neuroimaging Institute). Multi-GPU PyTorch DDP training on 2 nodes. LoRA+ beats vanilla LoRA by 30% at equal rank with 99.84% parameter reduction. Co-authored peer-reviewed publication.</p>
-        <div class="proj-tags">
-          <span class="proj-tag">PyTorch</span><span class="proj-tag">MONAI</span><span class="proj-tag">LoRA+</span><span class="proj-tag">DDP</span><span class="proj-tag">SLURM</span><span class="proj-tag">Diffusion Models</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://github.com/vrajdesai17/Synthetic-Diffusion-Tensor-Imaging-DTI-Maps" class="proj-link" target="_blank">↗ GitHub</a>
-        </div>
-      </div>
-
     </div>
   </div>
 </section>
@@ -627,7 +564,7 @@
           <span class="edu-meta">🗓 Aug 2024 – May 2026</span>
           <span class="gpa">GPA 3.71 / 4.0</span>
         </div>
-        <div class="edu-courses">Coursework: Analysis of Algorithms · Database Systems · Software Architecture · Web Technologies · Advanced Computer Vision · NLP · Operating Systems</div>
+        <div class="edu-courses">Coursework: Analysis of Algorithms · Database Systems · Software Architecture · Web Technologies · Operating Systems</div>
       </div>
       <div class="edu-card">
         <div class="edu-school">Dwarkadas J. Sanghvi College of Engineering, University of Mumbai</div>
@@ -637,7 +574,7 @@
           <span class="edu-meta">🗓 Dec 2020 – Jun 2024</span>
           <span class="gpa">GPA 3.77 / 4.0</span>
         </div>
-        <div class="edu-courses">Coursework: Distributed Systems · Artificial Intelligence · Statistics · Big Data Analytics · Data Science</div>
+        <div class="edu-courses">Coursework: Distributed Systems · Artificial Intelligence · Statistics · Big Data Analytics</div>
       </div>
     </div>
   </div>
